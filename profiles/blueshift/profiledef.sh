@@ -11,6 +11,7 @@ install_dir="blueshift"
 
 ## --- збірка ---
 build_targets=(iso)
+boot_modes=(uefi bios)
 # AppArmor увімкнений з коробки (SPEC #45) — параметр ядра для всіх entry
 kernel_parameters="apparmor=1 security=apparmor"
 
