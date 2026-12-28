@@ -14,13 +14,11 @@ grub
 syslinux
 efibootmgr
 os-prober
-calamares
+archinstall
 plasma-workspace
-pwvucontrol
 
 # --- KDE Plasma 6 ---
 plasma
-plasma-wayland-session
 konsole
 dolphin
 ark
@@ -60,7 +58,6 @@ wireguard-tools
 bluez
 bluez-utils
 cups
-cups-browsers
 
 # --- драйвери GPU (універсал-залізо) ---
 mesa
@@ -72,15 +69,11 @@ lib32-nvidia-utils
 
 # --- ігровий шар ---
 steam
-steam-native-runtime
 lib32-gamemode
 gamemode
 lutris
-heroic
-protonup-qt
 wine-staging
 wine-gecko
-bottles
 flameshot
 obs-studio
 
@@ -91,18 +84,17 @@ apparmor
 # --- утиліти / бекпорти ---
 timeshift
 snap-pac
-paru
 flatpak
 strace
 htop
 nano
-neofetch
+fastfetch
 
 # --- живлення ---
 power-profiles-daemon
 
 # --- локаль / розкладки ---
-ttf-inter
+inter-font
 ttf-jetbrains-mono
 noto-fonts
 noto-fonts-cjk
