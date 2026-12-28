@@ -1,0 +1,18 @@
+# Maintainer: nothing12-glitch
+# ЗАГЛУШКА (крок В за SPEC #56): інтеграція existing BlueShift-візаржу
+# першого запуску в ОС. Поки ставимо лише .desktop-тригер і TODO.
+pkgname=blueshift-welcome
+pkgver=0.0.1
+pkgrel=1
+pkgdesc="BlueShift first-run wizard (integration stub)"
+arch=(any)
+url="https://github.com/nothing12-glitch/blueshift-os"
+license=(MIT)
+depends=(qt6-base)
+source=(blueshift-welcome.desktop)
+sha256sums=(SKIP)
+
+package() {
+  install -Dm644 blueshift-welcome.desktop \
+    "$pkgdir/etc/xdg/autostart/blueshift-welcome.desktop"
+}

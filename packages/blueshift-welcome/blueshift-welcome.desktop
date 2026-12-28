@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=BlueShift Welcome
+Exec=/usr/lib/blueshift/welcome
+NoDisplay=true
+X-KDE-autostart-after=panel
+Comment=First-run setup wizard for BlueShift OS

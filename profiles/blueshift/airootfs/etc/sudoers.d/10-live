@@ -1,0 +1,4 @@
+# live: безпарольний sudo в live-середовищі (SPEC #57)
+# mkarchiso виставить права 0440 при копіюванні overlay; для ручних
+# збірок — перевіряти: chmod 0440 /etc/sudoers.d/10-live
+live ALL=(ALL) NOPASSWD: ALL

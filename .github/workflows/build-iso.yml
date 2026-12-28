@@ -1,13 +1,16 @@
 name: build-iso
 
-# archiso потребує systemd-nspawn; на hosted GitHub runners ядра без
-# namespace-привілеїв → спочатку тестувати локально/WSL2, потімself-hosted runner.
+# archiso потребує systemd-nspawn; hosted runners його не дають.
+# Спершу — локально scripts/build-local.sh; цей workflow — для
+# self-hosted runner (Arch, KVM для smoke). Див. docs/ROADMAP.md.
 on:
   workflow_dispatch:
     inputs:
       snapshot_date:
         description: "Дата снапшота репо (YYYY-MM-DD)"
         required: true
+  # schedule:
+  #   - cron: "0 3 1 * *"   # щомісячний снапшот — увімкнути після v0.2
 
 jobs:
   iso:
@@ -18,22 +21,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install archiso + deps
-        run: |
-          pacman -Syu --noconfirm archiso git rsync
+      - name: Install build deps
+        run: pacman -Syu --noconfirm archiso git rsync
 
       - name: Build ISO
-        env:
-          SNAPSHOT: ${{ inputs.snapshot_date }}
-        run: |
-          cp -r profiles/blueshift /usr/share/archiso/configs/
-          # підставляємо дату снапшота у pacman.conf.d
-          sed -i "s/\$SNAPSHOT/$SNAPSHOT/" \
-            /usr/share/archiso/configs/blueshift/airootfs/etc/pacman.conf.d/99-blueshift.conf
-          sudo mkarchiso -v -w /work -o out /usr/share/archiso/configs/blueshift
+        run: SNAPSHOT="${{ inputs.snapshot_date }}" bash scripts/build-local.sh
+
+      - name: QEMU smoke (SPEC #59)
+        run: bash scripts/qemu-smoke.sh out/*.iso
 
       - name: Publish artifact
         uses: actions/upload-artifact@v4
         with:
           name: blueshift-iso
           path: out/*.iso
+          retention-days: 30

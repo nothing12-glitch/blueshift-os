@@ -1,0 +1,23 @@
+# Maintainer: nothing12-glitch
+# Бренд-шпалери BlueShift (SPEC #15) — згенерований арт «синій зсув»
+pkgname=blueshift-wallpapers
+pkgver=0.1
+pkgrel=1
+pkgdesc="BlueShift OS wallpapers — Andromeda series"
+arch=(any)
+url="https://github.com/nothing12-glitch/blueshift-os"
+license=(CC-BY-4.0)
+source=(andromeda.png)
+sha256sums=(SKIP)
+
+package() {
+  install -Dm644 andromeda.png "$pkgdir/usr/share/backgrounds/blueshift/andromeda.png"
+  # десктоп-файл для KDE Wallpaper package (спрощено — просто PNG)
+  cat > "$pkgdir/usr/share/backgrounds/blueshift/metadata.desktop" <<'EOF'
+[Desktop Entry]
+Name=BlueShift Andromeda
+X-KDE-PluginInfo-Name=blueshift-andromeda
+X-KDE-PluginInfo-Category=Backgrounds
+X-KDE-PluginInfo-EnableCachedImage=true
+EOF
+}

@@ -1,31 +1,37 @@
 # BlueShift OS
 
-Десктопний дистрибутив на базі Arch: KDE Plasma 6 (Wayland), керований
-rolling через date-pinned репо, everything-ISO з Calamares.
+Десктопний дистрибутив на базі Arch: **KDE Plasma 6** (Wayland), керований
+rolling через **date-pinned репо**, everything-ISO з **Calamares**.
+Нуль телеметрії. NVIDIA/AMD/weak-залізо — з коробки.
 
-- Рішення проєкту: [docs/SPEC.md](docs/SPEC.md)
-- Профіль archiso: `profiles/blueshift/`
-- Конфіги інсталятора: `calamares/` (заповнити з templates на dry-run)
-- Збірка: `.github/workflows/build-iso.yml` (self-hosted runner — mkarchiso
-  потребує привілейованого nspawn)
+- Рішення: [docs/SPEC.md](docs/SPEC.md) · План: [docs/ROADMAP.md](docs/ROADMAP.md)
+- Безпека: [SECURITY.md](SECURITY.md) · Контриб'ют: [CONTRIBUTING.md](CONTRIBUTING.md)
 
-## Локальна збірка (dry-run)
-
-```bash
-# потрібен Arch (або WSL2-бокс з systemd):
-sudo pacman -S --needed archiso git
-cp -r profiles/blueshift /usr/share/archiso/configs/
-sudo mkarchiso -v -w /tmp/blueshift-work -o out /usr/share/archiso/configs/blueshift
+```
+profiles/blueshift/        профіль archiso (packages, airootfs-overlay)
+  airootfs/etc/            live-система: locale, sddm-автологін, sudoers,
+                           pacman.conf.d, calamares/ (settings+modules+branding)
+calamares/                 (резерв для екстра-ассетів поза overlay)
+packages/                  власні пакети: theme, wallpapers, welcome(Stub)
+scripts/                   build-local.sh · qemu-smoke.sh · pin-snapshot.sh
+.github/workflows/         build-iso.yml (self-hosted, nspawn+KVM)
+docs/                      SPEC, ROADMAP
 ```
 
-## Власні пакети (поки TODO)
+## Швидко (потрібен Arch)
 
-- `blueshift-theme` — SDDM/Kvantum/Colloid-фork кольору «синій зсув»
-- `blueshift-wallpapers` — згенерований бренд-арт
-- `blueshift-welcome` — візарж першого запуску (existing BlueShift проєкт)
+```bash
+sudo pacman -S --needed archiso git
+SNAPSHOT=2026-12-28 bash scripts/build-local.sh     # -> out/*.iso
+bash scripts/qemu-smoke.sh out/blueshift-x86_64.iso # критерій: graph.target+SDDM
+```
 
-## Модели оновлень
+## Модель оновлень
 
-Користувач: `pacman -Syu` з pinned-репо поточного снапшота (3 міс. EOL).
-Мейнтейнер: staging (чистий Arch) → QEMU smoke → тест на залізі →
-`scripts/pin-snapshot.sh` «виріджує» снапшот у публічний.
+Користувач: звичайний `pacman -Syu` з pinned-репо поточного снапшота
+(EOL 3 міс.). Мейнтейнер: staging (чистий Arch) → QEMU smoke → ручний тест
+на залізі → `scripts/pin-snapshot.sh` «виріджує» снапшот у публічний.
+Свіжий ISO — для чистих встановлень.
+
+## Версії
+0.1 Andromeda · 0.2 Cassiopeia · 1.0 Draco (серія сузір'їв)

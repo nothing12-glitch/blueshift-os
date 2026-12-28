@@ -1,0 +1,37 @@
+{
+    "component": {
+        "version": "0.1-andromeda",
+        "description": "BlueShift OS — Arch-based desktop with KDE Plasma",
+        "domains": {
+            "bootloader": "*",
+            "desktop": "KDE",
+            "locales": "*",
+            "network": "*",
+            "oem": "BlueShift",
+            "product": "BlueShift OS",
+            "hardware": "*",
+            "partition": "*",
+            "users": "*"
+        }
+    },
+    "images": {
+        "productIcon": "blueshift-icon.png",
+        "productLogo": "blueshift-logo.png",
+        "sidebar": "blueshift-sidebar.png",
+        "background": "blueshift-bg.png",
+        "animatedLogo": [ "blueshift-logo.png" ]
+    },
+    "style": {
+        "selectionColor": "#0ea5e6",
+        "textColor": "#dbeafe",
+        "sidebarBackground": "#0b1220",
+        "background": "#0b1220"
+    },
+    "strings": {
+        "shortName": "BlueShift",
+        "productName": "BlueShift OS",
+        "version": "0.1 (Andromeda)",
+        "translatedName": "BlueShift OS"
+    },
+    "slideshow": "slideshow"
+}

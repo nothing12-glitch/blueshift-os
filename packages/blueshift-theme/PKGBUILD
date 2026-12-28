@@ -1,0 +1,19 @@
+# Maintainer: nothing12-glitch <github@nothing12-glitch>
+# BlueShift KDE тема: кольорсхема + Konsole-профіль (SPEC #13,#14)
+pkgname=blueshift-theme
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="BlueShift OS KDE color scheme and terminal styling"
+arch=(any)
+url="https://github.com/nothing12-glitch/blueshift-os"
+license=(CC0-1.0)
+depends=(kvantum-qt5)
+optdepends=('plymouth-theme-blueshift: boot splash')
+source=(blueshift.colors
+        Blueshift.profile)
+sha256sums=(SKIP SKIP)
+
+package() {
+  install -Dm644 blueshift.colors "$pkgdir/usr/share/color-schemes/BlueShift.colors"
+  install -Dm644 Blueshift.profile "$pkgdir/usr/share/konsole/BlueShift.profile"
+}
