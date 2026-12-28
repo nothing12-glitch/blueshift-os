@@ -7,7 +7,9 @@ mapfile -t PKGS < <(grep -vE '^[[:space:]]*(#|$)' "$REPO/profiles/blueshift/pack
 echo "package count: ${#PKGS[@]}"
 missing=0
 for p in "${PKGS[@]}"; do
-  pacman -Si "$p" >/dev/null 2>&1 || { echo "MISSING: $p"; missing=1; }
+  pacman -Si "$p" >/dev/null 2>&1 && continue
+  pacman -Sg | grep -qx "$p" && continue   # групи (plasma, ...) теж валідні
+  echo "MISSING: $p"; missing=1
 done
 [[ $missing -eq 0 ]] && echo "ALL-PACKAGES-OK" || echo "FIX-LIST-ABOVE"
 exit $missing
