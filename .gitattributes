@@ -3,3 +3,5 @@
 packages.x86_64 text eol=lf
 *.yml text eol=lf
 *.md text eol=lf
+*.cfg text eol=lf
+bootstrap_packages text eol=lf
