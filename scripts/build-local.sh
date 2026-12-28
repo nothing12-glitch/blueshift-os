@@ -6,6 +6,9 @@ set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 SNAPSHOT="${SNAPSHOT:-$(date +%Y-%m-%d)}"
 PROFILE=/usr/share/archiso/configs/blueshift
+# у контейнері (root) sudo немає і не потрібен
+SUDO=""
+[[ $EUID -ne 0 ]] && SUDO="sudo"
 
 command -v mkarchiso >/dev/null || { echo "sudo pacman -S archiso"; exit 1; }
 
@@ -24,5 +27,5 @@ mkdir -p display-manager.target.wants
 ln -sfn /usr/lib/systemd/system/sddm.service display-manager.target.wants/sddm.service
 
 cd "$REPO"
-sudo mkarchiso -v -w ./work -o out "$PROFILE"
+$SUDO mkarchiso -v -w ./work -o out "$PROFILE"
 echo "==> ISO у $REPO/out/. Наступний крок: scripts/qemu-smoke.sh out/*.iso"
