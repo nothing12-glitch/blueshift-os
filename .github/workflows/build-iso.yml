@@ -1,0 +1,39 @@
+name: build-iso
+
+# archiso потребує systemd-nspawn; на hosted GitHub runners ядра без
+# namespace-привілеїв → спочатку тестувати локально/WSL2, потімself-hosted runner.
+on:
+  workflow_dispatch:
+    inputs:
+      snapshot_date:
+        description: "Дата снапшота репо (YYYY-MM-DD)"
+        required: true
+
+jobs:
+  iso:
+    runs-on: [self-hosted, Linux, X64, blueshift-build]
+    container:
+      image: archlinux/archlinux:latest
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install archiso + deps
+        run: |
+          pacman -Syu --noconfirm archiso git rsync
+
+      - name: Build ISO
+        env:
+          SNAPSHOT: ${{ inputs.snapshot_date }}
+        run: |
+          cp -r profiles/blueshift /usr/share/archiso/configs/
+          # підставляємо дату снапшота у pacman.conf.d
+          sed -i "s/\$SNAPSHOT/$SNAPSHOT/" \
+            /usr/share/archiso/configs/blueshift/airootfs/etc/pacman.conf.d/99-blueshift.conf
+          sudo mkarchiso -v -w /work -o out /usr/share/archiso/configs/blueshift
+
+      - name: Publish artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: blueshift-iso
+          path: out/*.iso

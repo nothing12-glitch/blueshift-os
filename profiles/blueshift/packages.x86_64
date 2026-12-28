@@ -1,0 +1,111 @@
+# BlueShift OS — пакети live-образу (everything-ISO, 5–8 GB)
+# Коментар-група = призначення; порядок не важливий.
+
+# --- ядро / мікрокод / залізо ---
+base
+linux
+linux-firmware
+linux-api-headers
+intel-ucode
+amd-ucode
+
+# --- завантажувач / інсталятор ---
+grub
+syslinux
+efibootmgr
+os-prober
+calamares
+plasma-workspace
+pwvucontrol
+
+# --- KDE Plasma 6 ---
+plasma
+plasma-wayland-session
+konsole
+dolphin
+ark
+okular
+partitionmanager
+bluedevil
+polkit-kde-agent
+sddm
+plymouth
+
+# --- тема/бренд BlueShift (власні пакети; для «сірого» boot-образу кроку А
+#     закоментовані, вмикаються в v0.2 після появи packages/) ---
+#blueshift-theme
+#blueshift-wallpapers
+#blueshift-welcome
+
+# --- браузер / офіс / медіа ---
+firefox
+firefox-i18n-uk
+firefox-i18n-pl
+chromium
+libreoffice-fresh
+libreoffice-fresh-uk
+haruna
+vlc
+ffmpeg
+gst-plugins-good
+gst-plugins-bad
+gst-plugins-ugly
+gst-libav
+
+# --- мережа / Bluetooth / друк ---
+networkmanager
+networkmanager-openvpn
+network-manager-applet
+wireguard-tools
+bluez
+bluez-utils
+cups
+cups-browsers
+
+# --- драйвери GPU (універсал-залізо) ---
+mesa
+vulkan-radeon
+vulkan-intel
+nvidia-open-dkms
+nvidia-utils
+lib32-nvidia-utils
+
+# --- ігровий шар ---
+steam
+steam-native-runtime
+lib32-gamemoderun
+gamemode
+lutris
+heroic
+protonup-qt
+wine-staging
+wine-gecko
+bottles
+xone
+flameshot
+obs-studio
+
+# --- безпека ---
+ufw
+apparmor
+
+# --- утиліти / бекпорти ---
+timeshift
+snap-pac
+paru
+flatpak
+strace
+htop
+nano
+neofetch
+
+# --- живлення ---
+power-profiles-daemon
+
+# --- локаль / розкладки ---
+ttf-inter
+ttf-jetbrains-mono
+noto-fonts
+noto-fonts-cjk
+fcitx5
+plasma5-applets-fcitx5
