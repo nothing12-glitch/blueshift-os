@@ -73,7 +73,7 @@ lib32-nvidia-utils
 # --- ігровий шар ---
 steam
 steam-native-runtime
-lib32-gamemoderun
+lib32-gamemode
 gamemode
 lutris
 heroic
@@ -81,7 +81,6 @@ protonup-qt
 wine-staging
 wine-gecko
 bottles
-xone
 flameshot
 obs-studio
 
@@ -108,4 +107,3 @@ ttf-jetbrains-mono
 noto-fonts
 noto-fonts-cjk
 fcitx5
-plasma5-applets-fcitx5
