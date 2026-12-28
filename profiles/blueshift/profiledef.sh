@@ -1,4 +1,4 @@
-## archiso profile: blueshift (v0.1 "Andromeda")
+## archiso profile: blueshift (v0.1 "Andromeda") — archiso >= 92 (profiledef.sh)
 ## Потребує archiso >= 0.22 (сучасна структура профілю)
 
 ## --- образ ---
