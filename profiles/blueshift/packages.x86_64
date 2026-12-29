@@ -22,7 +22,6 @@ mkinitcpio
 mkinitcpio-archiso
 mkinitcpio-nfs-utils
 nbd
-memdisk
 
 # --- KDE Plasma 6 ---
 plasma
