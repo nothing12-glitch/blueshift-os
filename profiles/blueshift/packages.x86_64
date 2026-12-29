@@ -17,6 +17,13 @@ os-prober
 archinstall
 plasma-workspace
 
+# --- live-initramfs (archiso hook обов'язковий для завантаження airootfs) ---
+mkinitcpio
+mkinitcpio-archiso
+mkinitcpio-nfs-utils
+nbd
+memdisk
+
 # --- KDE Plasma 6 ---
 plasma
 konsole
